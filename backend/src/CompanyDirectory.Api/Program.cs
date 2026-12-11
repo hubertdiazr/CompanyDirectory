@@ -31,3 +31,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Makes the compiler-generated Program class public so WebApplicationFactory<Program> can use it from the test project.
+public partial class Program { }
