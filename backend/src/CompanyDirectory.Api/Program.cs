@@ -1,3 +1,5 @@
+using CompanyDirectory.Api.Repositories;
+
 const string AngularDevClientPolicy = "AngularDevClient";
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+// Singleton: the in-memory data must live for the whole application, shared by all requests.
+builder.Services.AddSingleton<ICompanyRepository, InMemoryCompanyRepository>();
 
 if (builder.Environment.IsDevelopment())
 {
