@@ -1,0 +1,11 @@
+_private/*
+specs/*
+CLAUDE.md
+.claude/*
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
