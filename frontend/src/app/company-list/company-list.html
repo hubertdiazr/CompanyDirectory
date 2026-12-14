@@ -1,0 +1,27 @@
+<section>
+  <h2>Companies</h2>
+
+  <form [formGroup]="searchForm" (ngSubmit)="search()" class="search">
+    <input
+      type="search"
+      formControlName="term"
+      placeholder="Search by name or domain"
+      aria-label="Search companies"
+    />
+    <button type="submit">Search</button>
+    <button type="button" (click)="clear()">Clear</button>
+  </form>
+
+  @if (companies().length === 0) {
+    <p>{{ activeSearch() ? 'No companies found.' : 'No companies registered yet.' }}</p>
+  } @else {
+    <ul>
+      @for (company of companies(); track company.id) {
+        <li>
+          <strong>{{ company.name }}</strong> —
+          <a [href]="company.websiteUrl" target="_blank" rel="noopener">{{ company.websiteUrl }}</a>
+        </li>
+      }
+    </ul>
+  }
+</section>

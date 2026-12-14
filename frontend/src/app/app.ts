@@ -1,27 +1,38 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { environment } from '../environments/environment';
+import { Company } from './company';
+import { CompanyList } from './company-list/company-list';
+import { CompanyService } from './company.service';
 
-/**
- * Temporary connection check (spec 005): calls the API on load and shows the result.
- * Spec 006 replaces it with the form and the company list.
- */
+/** Page container: loads the companies and coordinates the child components. */
 @Component({
   selector: 'app-root',
+  imports: [CompanyList],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App implements OnInit {
-  private readonly http = inject(HttpClient);
+  private readonly companyService = inject(CompanyService);
 
-  protected readonly status = signal('Connecting to the API...');
+  protected readonly companies = signal<Company[]>([]);
+  protected readonly loadError = signal('');
+  private search = '';
 
   ngOnInit(): void {
-    this.http.get<unknown[]>(`${environment.apiUrl}/api/companies`).subscribe({
-      next: (companies) => this.status.set(`Connected — ${companies.length} companies`),
-      // Status 0 means the browser blocked or could not send the request (API down, CORS, certificate).
-      error: (error: HttpErrorResponse) =>
-        this.status.set(`Could not reach the API (status ${error.status}): ${error.message}`),
+    this.loadCompanies();
+  }
+
+  protected onSearch(term: string): void {
+    this.search = term;
+    this.loadCompanies();
+  }
+
+  private loadCompanies(): void {
+    this.companyService.getCompanies(this.search).subscribe({
+      next: (companies) => {
+        this.companies.set(companies);
+        this.loadError.set('');
+      },
+      error: () => this.loadError.set('Could not load the companies. Please make sure the API is running.'),
     });
   }
 }

@@ -1,2 +1,9 @@
-<h1>Company Directory</h1>
-<p>{{ status() }}</p>
+<main>
+  <h1>Company Directory</h1>
+
+  @if (loadError()) {
+    <p class="error">{{ loadError() }}</p>
+  }
+
+  <app-company-list [companies]="companies()" (searchChange)="onSearch($event)" />
+</main>

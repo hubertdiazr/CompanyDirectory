@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { environment } from '../environments/environment';
 import { App } from './app';
 
 describe('App', () => {
@@ -23,5 +24,18 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Company Directory');
+  });
+
+  it('should load and show the companies on start', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+
+    TestBed.inject(HttpTestingController)
+      .expectOne(`${environment.apiUrl}/api/companies`)
+      .flush([{ id: 1, name: 'Acme', websiteUrl: 'https://acme.com' }]);
+    await fixture.whenStable();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('li')?.textContent).toContain('Acme');
   });
 });
