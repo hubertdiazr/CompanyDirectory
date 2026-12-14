@@ -1,4 +1,5 @@
 using CompanyDirectory.Api.Repositories;
+using CompanyDirectory.Api.Services;
 
 const string AngularDevClientPolicy = "AngularDevClient";
 
@@ -10,6 +11,9 @@ builder.Services.AddControllers();
 
 // Singleton: the in-memory data must live for the whole application, shared by all requests.
 builder.Services.AddSingleton<ICompanyRepository, InMemoryCompanyRepository>();
+
+// Scoped: the service holds no state of its own, so one instance per request is enough.
+builder.Services.AddScoped<ICompanyService, CompanyService>();
 
 if (builder.Environment.IsDevelopment())
 {
