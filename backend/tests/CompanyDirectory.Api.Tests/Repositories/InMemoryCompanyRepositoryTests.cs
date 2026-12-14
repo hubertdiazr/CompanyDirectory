@@ -12,10 +12,10 @@ public class InMemoryCompanyRepositoryTests
     public async Task AddAsync_AssignsSequentialIdsStartingAtOne_IgnoringIncomingId()
     {
         var first = await _repository.AddAsync(new Company(99, "Acme", "https://acme.com"));
-        var second = await _repository.AddAsync(new Company(0, "Globant", "https://www.globant.com"));
+        var second = await _repository.AddAsync(new Company(0, "Contoso", "https://www.contoso.com"));
 
         Assert.Equal(new Company(1, "Acme", "https://acme.com"), first);
-        Assert.Equal(new Company(2, "Globant", "https://www.globant.com"), second);
+        Assert.Equal(new Company(2, "Contoso", "https://www.contoso.com"), second);
     }
 
     [Fact]
@@ -50,11 +50,11 @@ public class InMemoryCompanyRepositoryTests
     public async Task GetAllAsync_ReturnsAllCompaniesInInsertionOrder()
     {
         await _repository.AddAsync(new Company(0, "Acme", "https://acme.com"));
-        await _repository.AddAsync(new Company(0, "Globant", "https://www.globant.com"));
+        await _repository.AddAsync(new Company(0, "Contoso", "https://www.contoso.com"));
 
         var all = await _repository.GetAllAsync();
 
-        Assert.Equal(["Acme", "Globant"], all.Select(c => c.Name));
+        Assert.Equal(["Acme", "Contoso"], all.Select(c => c.Name));
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class InMemoryCompanyRepositoryTests
         await _repository.AddAsync(new Company(0, "Acme", "https://acme.com"));
         var snapshot = await _repository.GetAllAsync();
 
-        await _repository.AddAsync(new Company(0, "Globant", "https://www.globant.com"));
+        await _repository.AddAsync(new Company(0, "Contoso", "https://www.contoso.com"));
 
         Assert.Single(snapshot);
     }
