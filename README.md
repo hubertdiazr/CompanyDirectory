@@ -70,7 +70,7 @@ Data is kept in memory, so it is lost every time the API restarts. To load 10 sa
 | `GET` | `/api/companies?search={term}` | `200 OK` with the matching companies (an empty list if none match) |
 | `GET` | `/api/companies/{id}` | `200 OK` with the company; `404 Not Found` if it does not exist; `400 Bad Request` if the id is not a number |
 
-**Validation.** The name is required and must have at least 3 characters. The website URL must be an absolute `http://` or `https://` URL. The company name must match the website domain: for example, `Contoso` with `https://www.contoso.com`.
+**Validation.** The name is required and must have at least 3 characters. The website URL must be an absolute `http://` or `https://` URL. The company name must match the website domain. The domain's main label (`contoso` in `https://www.contoso.com`, `bbc` in `https://www.bbc.co.uk`) must equal one word of the name, or several consecutive words joined, ignoring case and punctuation. For example, `The Walt Disney Company` matches `https://disney.com` and `Coca-Cola` matches `https://www.coca-cola.com`. The domain cannot add words that are not in the name, so `mywall` with `https://www.mywall-company.com` is rejected. This is a deliberate trade-off: it avoids accepting unrelated domains that merely contain the name.
 
 **Search.** `search` is optional. Without it, all companies are returned in alphabetical order. With it, companies match by full or partial name, or by website domain (`contoso.com`, `www.contoso.com` or `https://www.contoso.com/`). Results are ordered by relevance: exact name, then name starting with the term, then name containing it, then domain match. Ties are ordered alphabetically.
 
