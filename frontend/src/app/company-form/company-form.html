@@ -1,0 +1,37 @@
+<section>
+  <h2>Register a company</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Company name</label>
+      <input id="name" type="text" formControlName="name" />
+      @if (errorFor('name'); as message) {
+        <p class="error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="websiteUrl">Website URL</label>
+      <input
+        id="websiteUrl"
+        type="url"
+        formControlName="websiteUrl"
+        placeholder="https://www.example.com"
+        (blur)="addHttpsIfMissing()"
+      />
+      <small>Must start with http:// or https:// (https:// is added if missing).</small>
+      @if (errorFor('websiteUrl'); as message) {
+        <p class="error">{{ message }}</p>
+      }
+    </div>
+
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Register' }}</button>
+  </form>
+
+  @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+</section>

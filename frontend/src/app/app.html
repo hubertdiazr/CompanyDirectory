@@ -1,6 +1,8 @@
 <main>
   <h1>Company Directory</h1>
 
+  <app-company-form (created)="onCreated()" />
+
   @if (loadError()) {
     <p class="error">{{ loadError() }}</p>
   }

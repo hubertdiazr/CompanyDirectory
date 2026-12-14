@@ -1,12 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Company } from './company';
+import { CompanyForm } from './company-form/company-form';
 import { CompanyList } from './company-list/company-list';
 import { CompanyService } from './company.service';
 
 /** Page container: loads the companies and coordinates the child components. */
 @Component({
   selector: 'app-root',
-  imports: [CompanyList],
+  imports: [CompanyForm, CompanyList],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -18,6 +19,10 @@ export class App implements OnInit {
   private search = '';
 
   ngOnInit(): void {
+    this.loadCompanies();
+  }
+
+  protected onCreated(): void {
     this.loadCompanies();
   }
 
