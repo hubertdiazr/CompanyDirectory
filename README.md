@@ -37,12 +37,16 @@ The browser must trust the ASP.NET Core development certificate. Run this once:
 dotnet dev-certs https --trust
 ```
 
+If the certificate is not trusted, the API still runs, but the browser blocks the frontend's requests: the page shows *"Could not load the companies. Please make sure the API is running."* even though the API is running. Opening `https://localhost:7000/api/companies` directly in the browser shows a *"Your connection is not private"* warning.
+
 If the browser still reports the connection as not private, remove the old certificates and create a new one, then restart the API and the browser:
 
 ```
 dotnet dev-certs https --clean
 dotnet dev-certs https --trust
 ```
+
+This only affects the browser. Postman and curl can call the API without trusting the certificate (for example, `curl -k https://localhost:7000/api/companies`). On Linux, `--trust` depends on the distribution; see the [ASP.NET Core documentation](https://learn.microsoft.com/aspnet/core/security/enforcing-ssl#trust-the-aspnet-core-https-development-certificate).
 
 ## Running the frontend
 
