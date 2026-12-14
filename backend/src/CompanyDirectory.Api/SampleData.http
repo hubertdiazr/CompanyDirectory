@@ -1,0 +1,94 @@
+# Sample data: send each request (or use "Send All" if your editor supports it) after starting the API.
+# Data lives in memory, so it must be loaded again after every restart.
+
+@baseUrl = https://localhost:7000
+
+### 1. Acme
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Acme",
+  "websiteUrl": "https://www.acme.com"
+}
+
+### 2. Acme Solutions
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Acme Solutions",
+  "websiteUrl": "https://acmesolutions.com"
+}
+
+### 3. Global Acme Services
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Global Acme Services",
+  "websiteUrl": "https://www.globalacme.com"
+}
+
+### 4. Contoso
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Contoso",
+  "websiteUrl": "https://www.contoso.com"
+}
+
+### 5. Fabrikam
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Fabrikam",
+  "websiteUrl": "https://www.fabrikam.com"
+}
+
+### 6. Northwind Traders
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Northwind Traders",
+  "websiteUrl": "https://northwindtraders.com"
+}
+
+### 7. Coca-Cola
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "Coca-Cola",
+  "websiteUrl": "https://www.coca-cola.com"
+}
+
+### 8. The Walt Disney Company
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "The Walt Disney Company",
+  "websiteUrl": "https://disney.com"
+}
+
+### 9. BBC
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "BBC",
+  "websiteUrl": "https://www.bbc.co.uk"
+}
+
+### 10. IBM
+POST {{baseUrl}}/api/companies
+Content-Type: application/json
+
+{
+  "name": "IBM",
+  "websiteUrl": "https://www.ibm.com"
+}
