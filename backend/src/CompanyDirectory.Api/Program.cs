@@ -1,5 +1,6 @@
 using CompanyDirectory.Api.Repositories;
 using CompanyDirectory.Api.Services;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 
 const string AngularDevClientPolicy = "AngularDevClient";
 
@@ -7,7 +8,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+// Validation error keys use the JSON property names (camelCase, e.g. "websiteUrl"), like the rest of the API.
+builder.Services.AddControllers(options =>
+    options.ModelMetadataDetailsProviders.Add(new SystemTextJsonValidationMetadataProvider()));
+
+// Error responses use the standard ProblemDetails format (RFC 9457).
+builder.Services.AddProblemDetails();
 
 // Singleton: the in-memory data must live for the whole application, shared by all requests.
 builder.Services.AddSingleton<ICompanyRepository, InMemoryCompanyRepository>();
@@ -27,6 +33,10 @@ if (builder.Environment.IsDevelopment())
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+
+// Unhandled exceptions → 500 ProblemDetails; error responses without a body (e.g. unknown route) → ProblemDetails.
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 app.UseHttpsRedirection();
 
